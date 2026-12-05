@@ -6,7 +6,7 @@ Update it when conventions change. Don't put agent guidance in tool-specific fil
 ## Project
 
 Shiftnote: a clip-on machine-health sensor (Pico 2 W) with plain-English shift notes, plus the CRA pipeline a small manufacturer needs for it (firmware SBOM, vulnerability feeds, build-aware triage/VEX, reporting clocks and drafts, signed updates).
-Stack: C11, Pico SDK (pinned in M1-01), CMake, arm-none-eabi-gcc · Python 3.12, uv, FastAPI, Jinja2 + htmx, SQLite (SQLAlchemy 2, Alembic), pytest.
+Stack: C11, Pico SDK 2.3.1, CMake, arm-none-eabi-gcc · Python 3.12, uv, FastAPI, Jinja2 + htmx, SQLite (SQLAlchemy 2, Alembic), pytest.
 Plan: `docs/plan/` (read `00-README.md` first). Progress: `STATUS.md`. Owner-only steps: `docs/human-steps.md`.
 
 ## Commands
