@@ -4,7 +4,7 @@ These are the **only** points where the project owner takes part. Everything els
 
 | ID | Step | When | Blocks | Status | Issue |
 |---|---|---|---|---|---|
-| HUMAN-01 | Confirm kit choices | Start | M0-01 (soft) | Pending | — |
+| HUMAN-01 | Confirm kit choices | Start | M0-01 (soft) | Open (using recommended defaults) | #2 |
 | HUMAN-02 | Create the GitHub repo and give access | Start | M0 | Done (repo `ehis04/CRA` active) | — |
 | HUMAN-03 | Confirm the project name | Before M10 | M10-02 (soft) | Pending | — |
 | HUMAN-04 | Buy hardware | Before M7 | M7 | Pending | — |
