@@ -1,0 +1,28 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+keys/
+firmware/config/secrets.h
+
+# Personal agent config (per person, never shared)
+.claude/settings.local.json
+CLAUDE.local.md
+.aider*
+
+# Build & runtime outputs
+build/
+firmware/build*/
+*.uf2
+*.elf
+*.bin
+.venv/
+platform/.cache/
+data/raw/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
