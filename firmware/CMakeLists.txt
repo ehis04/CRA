@@ -10,8 +10,21 @@ set(CMAKE_CXX_STANDARD 17)
 
 pico_sdk_init()
 
+set(SHIFTNOTE_VERSION "0.1.0")
+execute_process(
+    COMMAND git rev-parse --short=12 HEAD
+    WORKING_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}
+    OUTPUT_VARIABLE SHIFTNOTE_BUILD_ID
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    ERROR_QUIET
+)
+if(NOT SHIFTNOTE_BUILD_ID)
+    set(SHIFTNOTE_BUILD_ID "unknown")
+endif()
+
 add_executable(shiftnote
     src/main.c
+    src/shiftnote_log.c
 )
 
 target_include_directories(shiftnote PRIVATE
@@ -19,9 +32,15 @@ target_include_directories(shiftnote PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/config
 )
 
+target_compile_definitions(shiftnote PRIVATE
+    SHIFTNOTE_VERSION="${SHIFTNOTE_VERSION}"
+    SHIFTNOTE_BUILD_ID="${SHIFTNOTE_BUILD_ID}"
+)
+
 target_link_libraries(shiftnote
     pico_stdlib
-    pico_cyw43_arch_none
+    pico_cyw43_arch_lwip_threadsafe_background
+    hardware_watchdog
 )
 
 pico_enable_stdio_usb(shiftnote 1)

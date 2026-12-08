@@ -1,0 +1,12 @@
+#ifndef SHIFTNOTE_VERSION_H
+#define SHIFTNOTE_VERSION_H
+
+#ifndef SHIFTNOTE_VERSION
+#define SHIFTNOTE_VERSION "0.1.0"
+#endif
+
+#ifndef SHIFTNOTE_BUILD_ID
+#define SHIFTNOTE_BUILD_ID "unknown"
+#endif
+
+#endif /* SHIFTNOTE_VERSION_H */
