@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 set(PICO_BOARD pico2_w CACHE STRING "Board type")
+set(PICO_MBEDTLS_CONFIG_FILE "${CMAKE_CURRENT_LIST_DIR}/config/mbedtls_config.h" CACHE FILEPATH "Mbed TLS config")
 
 include(pico_sdk_import.cmake)
 
@@ -25,11 +26,14 @@ endif()
 add_executable(shiftnote
     src/main.c
     src/shiftnote_log.c
+    src/shiftnote_msg.c
+    src/shiftnote_mqtt.c
 )
 
 target_include_directories(shiftnote PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/include
     ${CMAKE_CURRENT_LIST_DIR}/config
+    ${CMAKE_CURRENT_LIST_DIR}/../keys
 )
 
 target_compile_definitions(shiftnote PRIVATE
@@ -40,6 +44,9 @@ target_compile_definitions(shiftnote PRIVATE
 target_link_libraries(shiftnote
     pico_stdlib
     pico_cyw43_arch_lwip_threadsafe_background
+    pico_lwip_mqtt
+    pico_lwip_mbedtls
+    pico_mbedtls
     hardware_watchdog
 )
 

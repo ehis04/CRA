@@ -1,4 +1,4 @@
-.PHONY: setup firmware test lint typecheck sbom serve sim ci
+.PHONY: setup firmware certs test lint typecheck sbom serve sim ci
 
 UV ?= $(shell command -v uv 2>/dev/null || echo $(HOME)/.local/bin/uv)
 
@@ -9,6 +9,9 @@ setup:
 firmware:
 	cmake -B firmware/build -S firmware -DPICO_BOARD=pico2_w -DPICO_SDK_PATH=$(CURDIR)/firmware/extern/pico-sdk -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 	cmake --build firmware/build -j$$(nproc)
+
+certs:
+	bash scripts/gen-certs.sh
 
 test:
 	$(UV) run --directory platform pytest
