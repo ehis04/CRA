@@ -1,4 +1,4 @@
-.PHONY: setup firmware certs test lint typecheck sbom serve sim ci
+.PHONY: setup firmware certs test-firmware test lint typecheck sbom serve sim ci
 
 UV ?= $(shell command -v uv 2>/dev/null || echo $(HOME)/.local/bin/uv)
 
@@ -13,7 +13,20 @@ firmware:
 certs:
 	bash scripts/gen-certs.sh
 
-test:
+test-firmware:
+	@if command -v cmake >/dev/null 2>&1 && command -v ctest >/dev/null 2>&1; then \
+		cmake -B firmware/build-host -S firmware/tests && \
+		cmake --build firmware/build-host && \
+		ctest --test-dir firmware/build-host --output-on-failure; \
+	else \
+		mkdir -p firmware/build-host && \
+		gcc -std=c11 -Wall -Wextra -Werror -Ifirmware/include -Ifirmware/tests/unity firmware/tests/unity/unity.c firmware/src/shiftnote_msg.c firmware/tests/test_msg.c -o firmware/build-host/test_msg && \
+		gcc -std=c11 -Wall -Wextra -Werror -Ifirmware/include -Ifirmware/tests/unity firmware/tests/unity/unity.c firmware/src/shiftnote_ringbuf.c firmware/tests/test_ringbuf.c -o firmware/build-host/test_ringbuf && \
+		./firmware/build-host/test_msg && \
+		./firmware/build-host/test_ringbuf; \
+	fi
+
+test: test-firmware
 	$(UV) run --directory platform pytest
 
 lint:
