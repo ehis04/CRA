@@ -6,10 +6,15 @@
 #include "lwip/apps/mqtt.h"
 #include "lwip/dns.h"
 #include "lwip/ip_addr.h"
+#include "mbedtls/platform_time.h"
 #include "pico/cyw43_arch.h"
 #include "pico/stdlib.h"
 
 #include <string.h>
+
+mbedtls_ms_time_t mbedtls_ms_time(void) {
+    return (mbedtls_ms_time_t)to_ms_since_boot(get_absolute_time());
+}
 
 static mqtt_client_t *g_mqtt_client = NULL;
 static struct altcp_tls_config *g_tls_config = NULL;
