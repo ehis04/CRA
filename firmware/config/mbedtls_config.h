@@ -3,6 +3,9 @@
 
 /* Mbed TLS 3.6.x client configuration for Pico 2 W MQTT over TLS. */
 
+/* Required by lwIP altcp_tls_mbedtls.c on Mbed TLS 3.x */
+#define MBEDTLS_ALLOW_PRIVATE_ACCESS
+
 /* System support */
 #define MBEDTLS_HAVE_ASM
 #define MBEDTLS_NO_PLATFORM_ENTROPY
