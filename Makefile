@@ -1,20 +1,23 @@
 .PHONY: setup firmware test lint typecheck sbom serve sim ci
 
+UV ?= $(shell command -v uv 2>/dev/null || echo $(HOME)/.local/bin/uv)
+
 setup:
 	bash scripts/setup-agent-kit.sh
-	uv sync --directory platform
+	$(UV) sync --directory platform
 
 firmware:
-	@echo "Firmware build will be wired in M1-01."
+	cmake -B firmware/build -S firmware -DPICO_BOARD=pico2_w -DPICO_SDK_PATH=$(CURDIR)/firmware/extern/pico-sdk -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+	cmake --build firmware/build -j$$(nproc)
 
 test:
-	uv run --directory platform pytest
+	$(UV) run --directory platform pytest
 
 lint:
-	uv run --directory platform ruff check src tests
+	$(UV) run --directory platform ruff check src tests
 
 typecheck:
-	uv run --directory platform mypy src
+	$(UV) run --directory platform mypy src
 
 sbom:
 	@echo "SBOM generation will be wired in M2."
