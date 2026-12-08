@@ -21,3 +21,8 @@ Decision: verified all 7 regulatory/prior-art URLs in `01-project-brief.md` (HTT
 Context: M0-06 requires selecting the latest stable Pico SDK tag for M1-01.
 Options: pin 2.3.0 (referenced as July 2026 in `03-architecture.md`); pin 2.3.1 (released 2026-09-04).
 Decision: pin `2.3.1` as the latest stable release of `raspberrypi/pico-sdk`.
+
+## D-0005 — 2026-12-08 — Added pydantic and paho-mqtt to platform dependencies
+Context: M1-05 requires schema-validated MQTT heartbeat publishing in `shiftnote.sim`.
+Options: raw `json` + `socket`; `pydantic` + `paho-mqtt` per `docs/plan/03-architecture.md`.
+Decision: added `pydantic>=2.9` and `paho-mqtt>=2.1` to `platform/pyproject.toml`.

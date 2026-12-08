@@ -42,6 +42,6 @@ serve:
 	@echo "Dashboard server will be wired in M5/M8."
 
 sim:
-	@echo "Device simulator will be wired in M1-05."
+	$(UV) run --directory platform python -m shiftnote.sim --count 3 --dry-run
 
 ci: lint typecheck test
