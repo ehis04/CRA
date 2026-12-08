@@ -53,8 +53,8 @@
 #define MBEDTLS_BASE64_C
 #define MBEDTLS_ERROR_C
 
-/* Pico SDK SHA-256 hardware acceleration */
-#define MBEDTLS_SHA256_ALT
+/* Software SHA-256 used so mbedtls_sha256_clone is available for TLS */
+/* #undef MBEDTLS_SHA256_ALT */
 
 /* Keep DTLS disabled for build-aware triage surface reduction */
 /* #undef MBEDTLS_SSL_PROTO_DTLS */
