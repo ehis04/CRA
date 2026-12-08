@@ -3,7 +3,10 @@ name = "shiftnote"
 version = "0.1.0"
 description = "Machine-health sensor platform and CRA compliance pipeline"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "paho-mqtt>=2.1",
+    "pydantic>=2.9",
+]
 
 [dependency-groups]
 dev = [
